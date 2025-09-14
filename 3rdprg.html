@@ -1,233 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hotel Reservation</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&family=Poiret+One&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: "Poiret One", cursive;
-      }
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Reservation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans flex flex-col items-center min-h-screen p-6">
 
-      body {
-        background-color: rgb(1, 1, 1);
-        color: bisque;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: 40px 20px;
-      }
+  <!-- Header -->
+  <h1 class="text-4xl md:text-5xl font-bold text-pink-500 mb-10 text-center">Hotel Reservation</h1>
 
-      h1 {
-        font-size: 36px;
-        margin-bottom: 30px;
-        color: bisque;
-        letter-spacing: 1px;
-      }
+  <!-- Form Container -->
+  <div class="bg-gray-800 p-10 rounded-3xl shadow-xl w-full max-w-lg">
+    <form id="reservationForm" novalidate class="space-y-6">
 
-      .form-container {
-        background-color: #222;
-        padding: 40px;
-        border-radius: 16px;
-        width: 100%;
-        max-width: 500px;
-        box-shadow: 0 0 30px rgba(255, 228, 196, 0.2);
-      }
+      <!-- Name -->
+      <div>
+        <label for="name" class="block text-gray-200 font-medium mb-1">Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your name"
+          class="w-full px-4 py-3 rounded-xl bg-gray-700 text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-500"/>
+      </div>
 
-      form label {
-        font-size: 16px;
-        margin-bottom: 8px;
-        display: block;
-        color: bisque;
-      }
+      <!-- Phone -->
+      <div>
+        <label for="phno" class="block text-gray-200 font-medium mb-1">Phone Number</label>
+        <input type="text" id="phno" name="phno" placeholder="9876543210"
+          class="w-full px-4 py-3 rounded-xl bg-gray-700 text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-500"/>
+      </div>
 
-      form input[type="text"],
-      form input[type="email"],
-      form input[type="number"],
-      form input[type="date"],
-      form input[type="time"] {
-        width: 100%;
-        padding: 10px 14px;
-        margin-bottom: 20px;
-        border: none;
-        border-radius: 8px;
-        background-color: #444;
-        color: bisque;
-        font-size: 15px;
-      }
+      <!-- Email -->
+      <div>
+        <label for="email" class="block text-gray-200 font-medium mb-1">Email</label>
+        <input type="email" id="email" name="email" placeholder="example@gmail.com"
+          class="w-full px-4 py-3 rounded-xl bg-gray-700 text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-500"/>
+      </div>
 
-      form input::placeholder {
-        color: #d6c5b0;
-        opacity: 0.8;
-      }
-
-      .radio-group {
-        display: flex;
-        gap: 20px;
-        margin: 10px 0 20px;
-      }
-
-      .radio-group label {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        font-size: 15px;
-      }
-
-      input[type="radio"] {
-        accent-color: bisque;
-      }
-
-      button {
-        margin-top: 20px;
-        width: 100%;
-        padding: 14px;
-        background-color: bisque;
-        color: black;
-        border: none;
-        border-radius: 8px;
-        font-size: 16px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: 0.3s ease;
-      }
-
-      button:hover {
-        background-color: #f0d5ac;
-      }
-    </style>
-  </head>
-
-  <body>
-    <h1>Hotel Reservation</h1>
-    <div class="form-container">
-      <form id="reservationForm" novalidate>
-        <label for="name">Name :</label>
-        <input
-          type="text"
-          name="name"
-          id="name"
-          placeholder="Enter your name"
-          required
-        />
-
-        <label for="phno">Phone Number:</label>
-        <input
-          type="text"
-          name="phno"
-          id="phno"
-          placeholder="9876543210"
-          required
-        />
-
-        <label for="email">Email:</label>
-        <input
-          type="email"
-          name="email"
-          id="email"
-          placeholder="example@gmail.com"
-          required
-        />
-
-        <label for="date">Date:</label>
-        <input type="date" name="date" id="date" required />
-
-        <label for="time">Time:</label>
-        <input type="time" name="time" id="time" required />
-
-        <label for="people">No. of People:</label>
-        <input
-          type="number"
-          name="people"
-          id="people"
-          placeholder="e.g. 2"
-          required
-          max="10"
-          min="1"
-        />
-
-        <label>Type of Service:</label>
-        <div class="radio-group">
-          <label>
-            <input type="radio" name="service" value="regular" required />
-            Regular
-          </label>
-          <label>
-            <input type="radio" name="service" value="business" />
-            Business
-          </label>
-          <label>
-            <input type="radio" name="service" value="vip" />
-            VIP
-          </label>
+      <!-- Date & Time -->
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label for="date" class="block text-gray-200 font-medium mb-1">Date</label>
+          <input type="date" id="date" name="date"
+            class="w-full px-4 py-3 rounded-xl bg-gray-700 text-gray-100 focus:outline-none focus:ring-2 focus:ring-pink-500"/>
         </div>
+        <div>
+          <label for="time" class="block text-gray-200 font-medium mb-1">Time</label>
+          <input type="time" id="time" name="time"
+            class="w-full px-4 py-3 rounded-xl bg-gray-700 text-gray-100 focus:outline-none focus:ring-2 focus:ring-pink-500"/>
+        </div>
+      </div>
 
-        <button type="submit">Book Now</button>
-      </form>
-    </div>
+      <!-- Number of People -->
+      <div>
+        <label for="people" class="block text-gray-200 font-medium mb-1">No. of People</label>
+        <input type="number" id="people" name="people" placeholder="e.g. 2" min="1" max="10"
+          class="w-full px-4 py-3 rounded-xl bg-gray-700 text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-500"/>
+      </div>
 
-    <script>
-      document
-        .getElementById("reservationForm")
-        .addEventListener("submit", function (e) {
-          let errors = [];
+ 
 
-          // Name validation (min 3 characters)
-          const name = document.getElementById("name").value.trim();
-          if (name.length < 3)
-            errors.push("Name must be at least 3 characters.");
+      <!-- Submit -->
+      <button type="submit" class="w-full py-3 bg-pink-500 text-black font-semibold rounded-xl hover:bg-pink-400 transition-colors">Book Now</button>
+    </form>
+  </div>
 
-          // Phone validation (10 digits)
-          const phone = document.getElementById("phno").value.trim();
-          const phonePattern = /^[0-9]{10}$/;
-          if (!phonePattern.test(phone))
-            errors.push("Enter a valid 10-digit phone number.");
+  <script>
+    document.getElementById("reservationForm").addEventListener("submit", function(e) {
+      let errors = [];
 
-          // Email validation
-          const email = document.getElementById("email").value.trim();
-          const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,}$/;
-          if (!emailPattern.test(email))
-            errors.push("Enter a valid email address.");
+      const name = document.getElementById("name").value.trim();
+      if (name.length < 3) errors.push("Name must be at least 3 characters.");
 
-          // Date validation (must be today or in future)
-          const dateValue = document.getElementById("date").value;
-          if (dateValue) {
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
-            const selectedDate = new Date(dateValue);
-            if (selectedDate < today)
-              errors.push("Date cannot be in the past.");
-          } else {
-            errors.push("Please select a date.");
-          }
+      const phone = document.getElementById("phno").value.trim();
+      if (!/^[0-9]{10}$/.test(phone)) errors.push("Enter a valid 10-digit phone number.");
 
-          const time = document.getElementById("time").value;
-          if (!time) errors.push("Please select a time.");
+      const email = document.getElementById("email").value.trim();
+      if (!/^[^ ]+@[^ ]+\.[a-z]{2,}$/.test(email)) errors.push("Enter a valid email address.");
 
-          const people = document.getElementById("people").value;
-          if (people < 1 || people > 10)
-            errors.push("Number of people must be between 1 and 10.");
+      const dateValue = document.getElementById("date").value;
+      if (dateValue) {
+        const today = new Date(); today.setHours(0,0,0,0);
+        if (new Date(dateValue) < today) errors.push("Date cannot be in the past.");
+      } else errors.push("Please select a date.");
 
-          // Service type validation
-          const service = document.querySelector(
-            'input[name="service"]:checked'
-          );
-          if (!service) errors.push("Please select a service type.");
+      if (!document.getElementById("time").value) errors.push("Please select a time.");
 
-          if (errors.length > 0) {
-            e.preventDefault();
-            alert(errors.join("\n"));
-          }
-        });
-    </script>
-  </body>
+      const people = document.getElementById("people").value;
+      if (people < 1 || people > 10) errors.push("Number of people must be between 1 and 10.");
+
+      if (!document.querySelector('input[name="service"]:checked')) errors.push("Please select a service type.");
+
+      if (errors.length) {
+        e.preventDefault();
+        alert(errors.join("\n"));
+      }
+    });
+  </script>
+
+</body>
 </html>
