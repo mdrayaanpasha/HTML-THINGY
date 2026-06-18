@@ -258,28 +258,27 @@
 
 //=====================================================================================================
 
-// //Dice program
+// Dice program
 
-// function rolldice () {
-//   const NumOfDice = document.getElementById("NumOfDice").value;
-//   const diceResult = document.getElementById("diceResult");
-//   const diceImages = document.getElementById("diceImages");
+function rolldice() {
+  const NumOfDice = document.getElementById("NumOfDice").value;
+  const diceResult = document.getElementById("diceResult");
+  const diceImages = document.getElementById("diceImages");
 
-//   const values = [];
-//   const images = [];
-//   let sum = 0;
+  const values = [];
+  const images = [];
+  let sum = 0;
 
-//   for (let i = 0; i < NumOfDice; i++) {
-//     const value = Math.floor(Math.random() * 6) + 1;
-//     sum +=value;
-//     values.push(value)
-//     images.push(`<img src="dice/${value}.png" alt="Dice ${value}">`);
-//   }
-//   console.log(values)
-//   console.log(sum);
-//   diceResult.textContent = `You rolled a ${values.join(', ')} and the sum is ${sum} `;
-//   diceImages.innerHTML = images.join('');
-// }
+  for (let i = 0; i < NumOfDice; i++) {
+    const value = Math.floor(Math.random() * 6) + 1;
+    sum += value;
+    values.push(value);
+    images.push(`<img src="../assets/dice/${value}.png" alt="Dice ${value}" class="w-16 h-16">`);
+  }
+  
+  diceResult.textContent = `You rolled: ${values.join(", ")} (Total: ${sum})`;
+  diceImages.innerHTML = images.join("");
+}
 
 //=================================================================================================================
 
